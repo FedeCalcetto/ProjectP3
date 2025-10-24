@@ -1,0 +1,64 @@
+﻿@model Programacion3_Obligatorio.Models.AnularPedidoViewModel
+
+@{
+    ViewData["Title"] = "View";
+}
+
+<h1>View</h1>
+
+<h4>Pedido</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-controller="Pedido" asp-action="AnularPedido" method="post">
+
+            <div class="form-group">
+                <label asp-for="FechaDePedido" class="control-label"></label>
+                <input asp-for="FechaDePedido" class="form-control" type="date" />
+                <span asp-validation-for="FechaDePedido" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="buscar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+@if (Model != null && Model.listaDePedidos.Count() > 0)
+{
+    <h4>Lista de Pedidos</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-12">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Fecha de Entrega</th>
+                        <th>Apellido</th>
+                        <th>Monto del pedido</th>
+                        <th>Estado del pedido</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var Pedido in Model.listaDePedidos)
+                    {
+                        <tr>
+                            <td>@Pedido.FechaDeEntrega</td>
+                            <td>@Pedido.Cliente.Apellido</td>
+                            <td>@Pedido.Monto</td>
+                            <td><a href="/Pedido/PedidoAanular?id=@Pedido.Id">Anular</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+}
+@* <div>
+    <a asp-action="Index">Back to List</a>
+</div> *@
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

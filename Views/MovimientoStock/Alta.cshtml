@@ -1,0 +1,48 @@
+﻿@model Programacion3_Obligatorio.Models.AltaMovimientoViewModel
+
+@{
+    ViewData["Title"] = "View";
+}
+
+<h1>View</h1>
+
+<h4>AltaMovimientoViewModel</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-controller="MovimientoStock" asp-action="Alta" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="ArticuloId" class="control-label">Seleccione Articulos</label>
+                <select asp-for="ArticuloId" class="form-control" asp-items="ViewBag.Elementos"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="TipoMovimientoId" class="control-label">Seleccione Tipo</label>
+                <select asp-for="TipoMovimientoId" class="form-control" asp-items="ViewBag.ElementosTipo"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="email" class="control-label"></label>
+                <input asp-for="email" class="form-control" />
+                <span asp-validation-for="email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Cantidad" class="control-label"></label>
+                <input asp-for="Cantidad" class="form-control" />
+                <span asp-validation-for="Cantidad" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+@{
+    @ViewBag.Error
+}
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

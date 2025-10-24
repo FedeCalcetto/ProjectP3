@@ -1,0 +1,42 @@
+﻿@using Obligatorio.DataTransferObject
+
+@model IEnumerable<ListadoResumenDTO>
+
+<h2>Resumen Anual de Movimientos</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Año</th>
+            <th>Total Año</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var resumen in Model)
+        {
+            <tr>
+                <td>@resumen.Anio</td>
+                <td>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Tipo de Movimiento</th>
+                                <th>Cantidad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in resumen.Items)
+                            {
+                                <tr>
+                                    <td>@item.TipoMovimiento</td>
+                                    <td>@item.Cantidad</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </td>
+                <td>@resumen.TotalAno</td>
+            </tr>
+        }
+    </tbody>
+</table>

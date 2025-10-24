@@ -1,0 +1,68 @@
+﻿@model Programacion3_Obligatorio.Models.ListadoMovimientosViewModel
+
+@{
+    ViewData["Title"] = "ListadoMovimientos";
+}
+
+<h1>Listado Movimientos</h1>
+
+<h4>Ingrese los datos</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-controller="MovimientoStock" form asp-action="ListadoMovimientos" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="ArticuloId" class="control-label"></label>
+                <input asp-for="ArticuloId" class="form-control" />
+                <span asp-validation-for="ArticuloId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TipoId" class="control-label"></label>
+                <input asp-for="TipoId" class="form-control" />
+                <span asp-validation-for="TipoId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+@if (Model != null && Model.ListaDeMovimientos.Count() > 0)
+{
+    <h4>Lista de Movimientos</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-12">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Articulo</th>
+                        <th>Tipo</th>
+                        <th>Usuario</th>
+                        <th>Cantidad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var movimientoStock in Model.ListaDeMovimientos)
+                    {
+                        <tr>
+                            <td>@movimientoStock.FechaMovimineto</td>
+                            <td>@movimientoStock.Articulo</td>
+                            <td>@movimientoStock.TipoMovimiento</td>
+                            <td>@movimientoStock.Usuario</td>
+                            <td>@movimientoStock.Cantidad</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+}
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

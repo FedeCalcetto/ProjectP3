@@ -1,0 +1,70 @@
+﻿@model Programacion3_Obligatorio.Models.ArticulosEnMovimientosViewModel
+
+@{
+    ViewData["Title"] = "ArticulosEnMovimientos";
+}
+
+<h1>ArticulosEnMovimientos</h1>
+
+<h4>ArticulosEnMovimientosViewModel</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-controller="Articulo" asp-action="ArticulosEnMovimientos" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="fechaDesde" class="control-label"></label>
+                <input asp-for="fechaDesde" class="form-control" />
+                <span asp-validation-for="fechaDesde" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="fechaHasta" class="control-label"></label>
+                <input asp-for="fechaHasta" class="form-control" />
+                <span asp-validation-for="fechaHasta" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Buscar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+@if (Model != null && Model.ListaDeArticulos.Count() > 0)
+{
+    <h4>Lista de Articulos</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-12">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>id</th>
+                        <th>Nombre</th>
+                        <th>Descripcion</th>
+                        <th>Precio</th>
+                        <th>Codigo</th>
+                        <th>Stock</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var articulo in Model.ListaDeArticulos)
+                    {
+                        <tr>
+                            <td>@articulo.Id</td>
+                            <td>@articulo.Nombre</td>
+                            <td>@articulo.Descripcion</td>
+                            <td>@articulo.PrecioDeVenta</td>
+                            <td>@articulo.Codigo</td>
+                            <td>@articulo.Stock</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+}
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

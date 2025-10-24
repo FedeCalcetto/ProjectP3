@@ -1,0 +1,71 @@
+﻿@using Obligatorio.DataTransferObject
+@using Obligatorio.LogicaNegocio.Entidades
+@model Programacion3_Obligatorio.Models.MovimientoPaginacionViewModel
+
+<h1>Listado Movimientos</h1>
+
+<h4>Ingrese los datos</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-controller="MovimientoStock" asp-action="MovimientosPaginados" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="paginaActual" class="control-label"></label>
+                <input asp-for="paginaActual" class="form-control" />
+                <span asp-validation-for="paginaActual" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="cantidad" class="control-label"></label>
+                <input asp-for="cantidad" class="form-control" />
+                <span asp-validation-for="cantidad" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Buscar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (Model != null && Model.ListaDeMovimientos != null && Model.ListaDeMovimientos.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Articulo</th>
+                <th>Tipo</th>
+                <th>Usuario</th>
+                <th>Cantidad</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var movimientoStock in Model.ListaDeMovimientos)
+            {
+                <tr>
+                    <td>@movimientoStock.FechaMovimineto</td>
+                    <td>@movimientoStock.Articulo</td>
+                    <td>@movimientoStock.TipoMovimiento</td>
+                    <td>@movimientoStock.Usuario</td>
+                    <td>@movimientoStock.Cantidad</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    {
+    @ViewBag.Error
+}
+    <div>
+        <nav aria-label="Page navigation">
+            <ul class="pagination">
+                @for (int i = 1; i <= ViewBag.TotalPaginas; i++)
+                {
+                    <li class="page-item @(i == ViewBag.PaginaActual ? "active" : "")">
+                        <a class="page-link" href="@Url.Action("MovimientosPaginado", new { paginaActual = i, cantidad = Model.cantidad })">@i</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    </div>
+
+}

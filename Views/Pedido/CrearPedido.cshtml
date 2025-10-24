@@ -1,0 +1,121 @@
+﻿@model Programacion3_Obligatorio.Models.CrearPedidoViewModel
+
+@{
+    ViewData["Title"] = "CrearPedido";
+}
+
+<h1>Crear Pedido</h1>
+
+<h4>Pedido</h4>
+<hr />
+<div class="container">
+    <form asp-controller="Pedido" asp-action="CrearPedido" method="post">
+        <div class="row">
+
+            <div class="col-md-4">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group">
+                    <label asp-for="ClienteID" class="control-label">Seleccione Cliente</label>
+                    <select asp-for="ClienteID" class="form-control" asp-items="ViewBag.elementosCliente"></select>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="FechaDeEntrega" class="control-label"></label>
+                    <input asp-for="FechaDeEntrega" class="form-control" type="date" />
+                    <span asp-validation-for="FechaDeEntrega" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Distancia" class="control-label"></label>
+                    <input asp-for="Distancia" class="form-control" />
+                    <span asp-validation-for="Distancia" class="text-danger"></span>
+                </div>
+
+            </div>
+            <div class="col-md-4">
+                <div class="row">
+                    <label class="control-label">Seleccione elemento</label>
+                    <select id="elementoSeleccionadoId" class="form-control" asp-items="ViewBag.Elementos"></select>
+                    <label class="control-label">Cantidad</label>
+                    <input class="form-control" id="CantidadUnidades" name="CantidadUnidades" type="number" />
+                    </br>
+                    <button class="btn btn-secondary mt-4" type="button" onclick="javascript:AgregarItem()">Agregar</button>
+                </div>
+
+            </div>
+        </div>
+        <div class="m-8">
+            <table id="items">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Precio Base</th>
+                        <th>Cantidad</th>
+                        <th>Total item</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+
+            </table>
+        </div>
+        <input type="submit" value="Create" class="btn btn-primary" />
+        <input type="hidden" id="hdnUltimoIndice" value="0" />
+        </form>
+    </div>
+@{
+    @ViewBag.Error
+}
+</div>
+
+@* <div>
+    <a asp-action="Index">Back to List</a>
+</div> *@
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+<script language="javascript">
+    function RemoverItem(btn) {
+        const fila = (btn).closest('tr');
+
+
+        fila.remove();
+    }
+
+    function AgregarItem() {
+        const elementoSeleccionado = document.getElementById("elementoSeleccionadoId");
+        const CantidadUnidades = document.getElementById("CantidadUnidades");
+        const table = document.getElementById('items');
+        const lastrowIdx = document.getElementById('hdnUltimoIndice').value;
+        const nextrowIdx = eval(lastrowIdx) + 1;
+        document.getElementById('hdnUltimoIndice').value = nextrowIdx;
+
+        const newRow = table.insertRow();
+        const elementoInfo = elementoSeleccionado.selectedOptions[0].text.split(','); // Separar el nombre y el precio
+        const elementoNombre = elementoInfo[0].trim();
+        const PrecioDeVenta = parseFloat(elementoInfo[1].trim());
+        const PrecioTotal = CantidadUnidades.value * PrecioDeVenta;
+
+        newRow.innerHTML = `<tr id='row_${lastrowIdx}'>
+                                <td class='col-md-6'>${elementoNombre}</td>
+                                <td class='col-md-6'>${PrecioDeVenta}</td>
+                                <td class='col-md-6'>${CantidadUnidades.value}</td>
+                                <td class='col-md-6'>${CantidadUnidades.value * PrecioDeVenta}</td>
+                                <td>
+                                    <button type='button' onclick='javascript:RemoverItem(this)'>X</button>
+                                </td>
+                                <input type="hidden" name="Items[${lastrowIdx}].ArticuloId" value="${elementoSeleccionado.value}"/>
+                                <input type="hidden" name="Items[${lastrowIdx}].PrecioDeVenta" value="${PrecioDeVenta}" />
+                                <input type="hidden" name="Items[${lastrowIdx}].CantidadUnidades" value="${CantidadUnidades.value}" />
+                                <input type="hidden" name="Items[${lastrowIdx}].Total" value="${CantidadUnidades.value * PrecioDeVenta}" />
+                                <input type="hidden" name="Items[${lastrowIdx}].PrecioTotal" value="${PrecioTotal}" />
+
+                            </tr>`;
+
+        CantidadUnidades.value = 0;
+        elementoSeleccionado.value = 0;
+    }
+
+
+</script>
